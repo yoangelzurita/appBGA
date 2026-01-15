@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sistema de Inventario BGA</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff7300">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="logotipo.png">
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="logotipo.png">
+</head>
+<body>
+
+    <div id="loginScreen">
+        <div class="login-card">
+            <h2 class="login-header">
+                <span class="material-icons" style="font-size: 2rem;">lock</span>
+                Acceso al Sistema
+            </h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <input type="text" id="loginUser" class="login-input" placeholder="Usuario" required>
+                <input type="password" id="loginPass" class="login-input" placeholder="Contraseña" required>
+                <button type="submit" class="login-btn-primary">Entrar</button>
+            </form>
+            <p id="loginError" class="login-error">Credenciales incorrectas.</p>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-top">
+            <h1 id="mainTitle">Catálogo</h1>
+            <div class="rate-control">
+                <label>Tasa Bs:</label>
+                <input type="number" id="exchangeRate" step="0.01" value="40.00" onchange="updateRate(this.value)">
+            </div>
+        </div>
+    </header>
+
+    <div class="nav-container">
+        <button id="navCatalog" class="nav-btn active" onclick="showSection('catalog')">🏪 Catálogo</button>
+        <button id="navDebts" class="nav-btn" onclick="showSection('debts')">💰 Deudas</button>
+        <button id="navStock" class="nav-btn" onclick="showSection('stock')">📦 Inventario</button>
+    </div>
+    
+    <div id="catalogSection" class="content-section active-section">
+        <div class="search-container active" id="inventorySearch">
+            <span class="material-icons">search</span>
+            <input type="text" id="searchInput" placeholder="Buscar producto...">
+            <button class="btn-scan-mini" onclick="startScanner('search')"><span class="material-icons">qr_code_scanner</span></button>
+        </div>
+        <div id="productList" class="grid"></div>
+        <div id="emptyState" class="empty-state"><p>No hay productos.</p></div>
+        <button class="fab fab-cart" onclick="openCartModal()"><span class="material-icons">shopping_cart</span></button>
+        <button class="fab" onclick="openProductModal()"><span class="material-icons">add</span></button>
+    </div>
+
+    <div id="debtsSection" class="content-section">
+        <div id="debtorsList" class="debtors-list"></div>
+        <div id="emptyDebts" class="empty-state"><p>No hay deudas.</p></div>
+        <button class="fab" style="right: 20px;" onclick="openModal('debtorModal')"><span class="material-icons">person_add</span></button>
+    </div>
+
+    <div id="stockSection" class="content-section">
+        <div style="text-align: center; padding: 15px; color: #6B7280;">Escribe la cantidad directamente en la casilla</div>
+        <div id="stockList" class="stock-list"></div>
+    </div>
+
+    <div class="modal-overlay" id="productModal">...</div> <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js')
+            .then(reg => console.log('App lista'))
+            .catch(err => console.log('Error', err));
+        });
+      }
+    </script>
+</body>
+</html>

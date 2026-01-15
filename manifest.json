@@ -1,0 +1,17 @@
+{
+  "name": "Sistema de Inventario BGA",
+  "short_name": "Sist. BGA",
+  "description": "Gestión de inventario y deudas BGA",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ff7300",
+  "icons": [
+    {
+      "src": "logotipo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
